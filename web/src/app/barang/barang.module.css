@@ -1,26 +1,28 @@
 .page {
     /* margin: 1em; */
-    font-size: 2em;
+    font-size: 1em;
     padding: 1.5em;
-    /* background :#f8f8f8; */
+    /* background: #fff; */
 }
 
 .header {
-    background-color: #218bbd;
-    /* height: 500px; */
+    background-color: #a51c31;
+    /* height: 300px; */
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: center;    
     padding: 0.75em 0;
     position: sticky;
     top: 0;
+    z-index: 1;    
 }
 
 .content {
-    padding: 1.5em;
+    padding: 1.5em
 }
 
-.footer{
+.footer 
+{
     display: flex;
     justify-content: center;
     align-items: center;
@@ -29,24 +31,22 @@
     width: 100%;
     bottom: 0;
     color: #fff;
-    background-color: #218bbd;
+    background-color: #a51c31;
 }
 
-.btn_edit, .btn_delete{
+.btn_edit, .btn_delete {
     padding: 10px;
     margin: 5px;
+    border: 1px solid #d3d3d3;
     cursor: pointer;
-    border: 1px solid #d3d3d3;
 }
 
-.btn_edit{
+.btn_edit {
     background-color: #fff;
-    border: 1px solid #d3d3d3;
 }
 
-.btn_delete{
+.btn_delete {
     background-color: #ff0000;
-    border: 1px solid #d3d3d3;
 }
 
 .label {
@@ -54,8 +54,8 @@
 }
 
 .error {
-    color: red;
-    font-style: italic;
-    font-size: 14px;
+    color: #ff0000;
+    font-size: 12px;
     margin: 5px 0;
 }
+

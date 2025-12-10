@@ -1,24 +1,19 @@
-import Image from 'next/image';
-import styles from './barang.module.css'
-import React from 'react'
+import styles from "./barang.module.css"
+import Image from "next/image";
+import React from "react";
 
-export default function BarangLayout( {
+export default function BarangLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
-}>
-) {
+}>) {
   return (
     <div>
-    {/* <div>Barang</div>    */}
-    {/* <header className={styles.header}>
-        <Image src={"/images/UT.png"} alt="logo ut" width={60} height={86} priority/>
-        {/* Masukkan Teks */}
-    {/* </header> */}
-    <div>{children}</div>
-      {/* <footer className={styles.footer}>
-        Copyringht &copy; 2077 Windows Pause Update
-      </footer> */}
+      {/* <div>Barang</div> */}
+      {/* <header className={styles.header}>
+        <Image src={"/images/logo.png"} alt="Logo UTI" width={320} height={60} priority/>
+      </header> */}
+      <div>{children}</div>
     </div>
-  )
+  );
 }

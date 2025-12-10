@@ -84,3 +84,33 @@ export const PUT = async (request: NextRequest,
         succes: true
     })
 }
+
+// buat service GET (detail data)
+export const GET = async (
+  request: NextRequest,
+  { params }: { params: { slug: string } }
+) => {
+  // tampilkan data barang berdasarkan id
+  const data = await prisma.tb_barang.findUnique({
+    where: {
+      id: Number(params.slug),
+    },
+  });
+
+  // jika data barang tidak ditemukan
+  if (!data) {
+    // tampilkan respon
+    return NextResponse.json({
+      message: "Data Barang Tidak Ditemukan !",
+      success: false,
+    }, {
+      status: 404,
+    });
+  }
+
+  // jika data barang ditemukan
+  // tampilkan response
+  return NextResponse.json({
+    barang: data,
+  });
+};

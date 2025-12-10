@@ -1,8 +1,8 @@
+import styles from "./barang/barang.module.css";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Image from "next/image";
-import styles from './barang/barang.module.css'
 import { Toaster } from "@/components/ui/sonner";
 
 const geistSans = Geist({
@@ -28,20 +28,26 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <header className={styles.header}>
-        <Image src={"/images/UT.png"} alt="logo ut" width={60} height={86} priority/>
-        {/* Masukkan Teks */}
+          <Image
+            src={"/images/logo.png"}
+            alt="Logo UTI"
+            width={320}
+            height={60}
+            priority
+          />
         </header>
         <main>{children}</main>
-        {/* toaster */}
-        <Toaster position="top-center" style={{backgroundColor: '#333333', color:'#fffff' }}/>
-        <footer className={styles.footer}>
-        Copyringht &copy; 2077 Windows Pause Update
-        </footer>
+        {/* buat tag Toaster untuk Sonner */}
+        <Toaster position="top-center" toastOptions={{
+          style: {
+            backgroundColor: "#333333",
+            color: "#FFFFFF"
+          }
+        }} />
+        <footer className={styles.footer}>&copy; 2025 - IF 23 FX</footer>
       </body>
-      
     </html>
   );
 }

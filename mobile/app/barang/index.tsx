@@ -1,12 +1,21 @@
-import { View, StyleSheet, FlatList } from "react-native";
-import React, { useEffect, useRef, useState } from "react";
-import { Button, Card, Dialog, FAB, Portal, Snackbar, Text, TextInput } from "react-native-paper";
+import { Strings } from "@/constants/strings";
+import { styles } from "@/styles/barang";
+import { formatRupiah } from "@/utils/scripts";
 import MaterialIcons from "@expo/vector-icons/MaterialIcons";
 import axios from "axios";
-import { Strings } from "@/constants/strings";
-import { formatRupiah } from "@/utils/scripts";
 import { router } from "expo-router";
-import { styles } from "@/styles/barang";
+import React, { useEffect, useRef, useState } from "react";
+import { FlatList, View } from "react-native";
+import {
+  Button,
+  Card,
+  Dialog,
+  FAB,
+  Portal,
+  Snackbar,
+  Text,
+  TextInput,
+} from "react-native-paper";
 
 export default function BarangViewPage() {
   const [visible, setVisible] = useState(false);
@@ -17,25 +26,21 @@ export default function BarangViewPage() {
 
   const [visibleSnackbar, setVisibleSnackbar] = useState(false);
 
-  const showSnackbar = () => setVisibleSnackbar(true);
-
   const hideSnackbar = () => setVisibleSnackbar(false);
 
   // buat react hook (useState)
-  const [data, setData] = useState<{ id: number; kode: string; nama: string; harga: number; satuan: string }[]>([]);
-
+  const [data, setData] = useState<
+    { id: number; code: string; nama: string; harga: number; satuan: string }[]
+  >([]);
   // state untuk pencarian
   const [search, setSearch] = useState("");
-
   // state untuk filter data (hasil pencarian)
   const [filter, setFilter] = useState<typeof data>([]);
-
   // state untuk simpan id barang
   const [id, setId] = useState(0);
 
   // buat useRef untuk menampilkan pesan hapus data
   const message = useRef("");
-
   // buat useRef untuk menampilkan respon hapus data
   const messageResponse = useRef("");
 
@@ -49,16 +54,17 @@ export default function BarangViewPage() {
       // berdasarkan nama barang / harga barang
       const filter_data = data.filter((item) => {
         // filter nama dengan mengabaikan spasi
-        const nama = item.nama.replace(/\s/g, "").toLowerCase();
-
+        const nama = item.nama.replace(/\s+/g, "").toLowerCase();
         // filter harga tanpa mengabaikan spasi
         // const harga = item.harga.toString().toLowerCase();
         const harga = String(item.harga).toLowerCase();
 
         // proses filter data
-        return nama.includes(search.replace(/\s/g, "").toLowerCase()) || harga.includes(search.toLowerCase());
+        return (
+          nama.includes(search.replace(/\s+/g, "").toLowerCase()) ||
+          harga.includes(search.toLowerCase())
+        );
       });
-
       // tampilkan data barang berdasarkan pencarian
       setFilter(filter_data);
     }
@@ -84,7 +90,9 @@ export default function BarangViewPage() {
   // buat fungsi untuk hapus data
   const deleteDataBarang = async () => {
     try {
-      const response = await axios.delete(`${Strings.api_barang}/${id}`);
+      const response = await axios.delete(
+        `${Strings.api_barang}/${id}`
+      );
       messageResponse.current = response.data.message;
     } finally {
       setVisibleSnackbar(true);
@@ -92,40 +100,64 @@ export default function BarangViewPage() {
     }
   };
 
-  // getDataBarang();
-
   return (
-    <View style={{ flex: 1, justifyContent: "flex-start" }}>
-      {/* Contoh Inline CSS */}
-      {/* <Text style={{ color: "red", textAlign: "center", fontSize: 20 }}>Halaman View Barang</Text> */}
+    <View
+      style={{
+        flex: 1,
+        justifyContent: "flex-start",
+        // alignItems: "center",
+        // width: "100%",
+        // backgroundColor: "#ffcc00",
+      }}>
+      {/* contoh inline */}
+      {/* <Text style={{color: 'red', textAlign: 'center', fontSize: 20}}>Halaman View Barang</Text> */}
 
-      {/* Contoh Internal CSS */}
+      {/* contoh internal */}
 
-      {/* Area Header */}
-      <Text style={[styles.warna_bg, styles.jarak, { textAlign: "center" }]}>Halaman View Barang</Text>
+      {/* area header */}
+      <View style={styles.header_area}>
+        <Text style={styles.header_title}>
+          Tampil Data Barang
+        </Text>
+      </View>
 
-      {/* Area Pencarian */}
+      {/* area pencarian */}
       <TextInput
         label="Cari Data Barang"
-        right={<TextInput.Icon icon={() => <MaterialIcons 
-          name="search" 
-          size={24} color="black" 
-          onPress={() => console.log("Search")} />} />}
+        right={
+          <TextInput.Icon
+            icon={() => (
+              <MaterialIcons
+                name="search"
+                size={24}
+                color="black"
+                onPress={() => console.log("Search")}
+              />
+            )}
+          />
+        }
         style={{ fontSize: 16, backgroundColor: "#fff" }}
         value={search}
         onChangeText={(text) => setSearch(text)}
       />
 
-      {/* Area Content */}
+      {/* area content */}
       {/* <Text> */}
+
       {/* {data.map((item) => ( */}
+
       <FlatList
         style={{ backgroundColor: "#a51c31" }}
         data={filter}
         keyExtractor={(item) => String(item.id)}
         renderItem={({ item }) => (
           <Card key={item.id} style={styles.card}>
-            <Card.Title title={item.nama} subtitle={formatRupiah(item.harga)} titleStyle={{ fontSize: 20 }} />
+            <Card.Title
+              title={item.nama}
+              subtitle={formatRupiah(item.harga)}
+              titleStyle={{ fontSize: 20 }}
+            />
+
             <Card.Actions>
               <Button
                 style={{ backgroundColor: "red" }}
@@ -133,23 +165,33 @@ export default function BarangViewPage() {
                   setId(item.id);
                   showDialog();
                   setMessage(item.nama);
-                }}
-              >
+                }}>
                 <MaterialIcons name="delete" size={24} color="white" />
               </Button>
-              <Button style={{ backgroundColor: "white" }} onPress={() => console.log("Edit")}>
+
+              <Button
+                style={{ backgroundColor: "#e3e3e3" }}
+                onPress={() => router.push(`/barang/edit/${item.id}`)}>
                 <MaterialIcons name="edit" size={24} color="black" />
               </Button>
             </Card.Actions>
           </Card>
         )}
       />
+
       {/* </Text> */}
 
-      {/* Area FAB */}
-      <FAB icon="plus" color="#fff" mode="flat" style={styles.fab} onPress={() => router.push("/barang/add")} />
+      {/* area fab */}
 
-      {/* Area Dialog (Hapus Data) */}
+      <FAB
+        icon="plus"
+        color="#000"
+        mode="flat"
+        style={styles.fab}
+        onPress={() => router.push("/barang/add")}
+      />
+
+      {/* area dialog (hapus data) */}
       <Portal>
         <Dialog visible={visible} onDismiss={hideDialog}>
           <Dialog.Title>Informasi</Dialog.Title>
@@ -163,7 +205,7 @@ export default function BarangViewPage() {
         </Dialog>
       </Portal>
 
-      {/* Area Snackbar (respon hapus data) */}
+      {/* area snackbar (respon hapus data) */}
       <Snackbar visible={visibleSnackbar} onDismiss={hideSnackbar}>
         {messageResponse.current}
       </Snackbar>

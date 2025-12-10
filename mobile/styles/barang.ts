@@ -20,16 +20,19 @@ export const styles = StyleSheet.create({
     margin: 15,
     right: 0,
     bottom: 0,
-    backgroundColor: "#a51c31",
+    backgroundColor: "#f9cf00",
   },
 
   card: {
     margin: 20,
   },
 
-  text_input : {
-    backgroundColor: "#ffffff",
-    color: "#000000",
-    fontSize: size,
-}
+  text_input: {
+    backgroundColor: "#fff",
+  },
+
+  satuan_area: {
+    width: "100%",
+    marginBottom: 10,
+  },
 });

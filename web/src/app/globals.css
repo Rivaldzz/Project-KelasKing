@@ -114,10 +114,10 @@
 
 body {
   /* background: var(--background); */
-  background-color: #ffffff;
+  background-color: #fff;
   /* color: var(--foreground); */
   color: #000;
-  /* margin:var(--margin_page); */
+  /* margin: var(--margin_page) */
 }
 
 .dark {
